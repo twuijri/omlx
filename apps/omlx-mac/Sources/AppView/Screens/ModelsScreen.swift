@@ -342,7 +342,7 @@ private struct LibraryRow: View {
                     onLoad: { onLoad(model.id) },
                     onUnload: { onUnload(model.id) }
                 )
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(theme.textTertiary)
                     .accessibilityHidden(true)
@@ -377,15 +377,17 @@ private struct LibraryRow: View {
                 Text(" · ").fixedSize()
             }
             if let id = model.idNotInTitle {
-                Text("\(id) · ")
-                    .truncationMode(.middle)
+                Text(id).truncationMode(.middle)
+                Text(" · ").fixedSize()
             }
             ForEach(Array(detailTags.enumerated()), id: \.offset) { idx, tag in
-                let label = idx == 0 ? tag.label : " · \(tag.label)"
+                if idx != 0 {
+                    Text(" · ").fixedSize()
+                }
                 if let help = tag.help {
-                    Text(label).fixedSize().help(help)
+                    Text(tag.label).fixedSize().help(help)
                 } else {
-                    Text(label).fixedSize()
+                    Text(tag.label).fixedSize()
                 }
             }
         }

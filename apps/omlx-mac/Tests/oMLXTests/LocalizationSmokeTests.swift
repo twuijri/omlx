@@ -114,6 +114,15 @@ final class LocalizationSmokeTests: XCTestCase {
         }
     }
 
+    func testArabicCatalogResolvesAndFormatsModelStrings() throws {
+        let path = try XCTUnwrap(Bundle.main.path(forResource: "ar", ofType: "lproj"))
+        let bundle = try XCTUnwrap(Bundle(path: path))
+        XCTAssertEqual(bundle.localizedString(forKey: "sidebar.models", value: nil, table: nil), "النماذج")
+
+        let template = bundle.localizedString(forKey: "models.delete.confirm_button", value: nil, table: nil)
+        XCTAssertEqual(String(format: template, "Qwen"), "حذف Qwen")
+    }
+
     func testSentinelKeysArePresentInCatalog() {
         // Presence-only check: NSLocalizedString returns the key itself
         // when missing. We pass `value: <sentinel>` so a real missing key

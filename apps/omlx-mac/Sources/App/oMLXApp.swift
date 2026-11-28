@@ -48,6 +48,7 @@ struct OMLXApp: App {
         Window("", id: "main") {
             AppView()
                 .environment(appDelegate.services)
+                .modifier(LocalizedLayoutDirection())
         }
         .defaultLaunchBehavior(.suppressed)
         .handlesExternalEvents(matching: ["main"])
@@ -68,5 +69,16 @@ struct OMLXApp: App {
                 .keyboardShortcut("q", modifiers: .command)
             }
         }
+    }
+}
+
+struct LocalizedLayoutDirection: ViewModifier {
+    @Environment(\.layoutDirection) private var layoutDirection
+
+    func body(content: Content) -> some View {
+        let isRightToLeft = Bundle.main.preferredLocalizations.first.map {
+            Locale.Language(identifier: $0).characterDirection == .rightToLeft
+        } ?? false
+        content.environment(\.layoutDirection, isRightToLeft ? .rightToLeft : layoutDirection)
     }
 }

@@ -60,6 +60,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
 
         let root = WelcomeView(vm: vm)
             .environment(services)
+            .modifier(LocalizedLayoutDirection())
 
         let hosting = NSHostingController(rootView: root)
         hosting.view.frame = NSRect(x: 0, y: 0, width: 680, height: 620)
